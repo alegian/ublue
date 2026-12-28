@@ -1,0 +1,8 @@
+[wayfreeze]
+name=Wayfreeze (c0mpile COPR)
+# Only the EPEL 10 build is published. Restrict it to this one binary.
+baseurl=https://download.copr.fedorainfracloud.org/results/c0mpile/builds/epel-10-$basearch/
+includepkgs=wayfreeze
+skip_if_unavailable=0
+gpgcheck=1
+gpgkey=https://download.copr.fedorainfracloud.org/results/c0mpile/builds/pubkey.gpg

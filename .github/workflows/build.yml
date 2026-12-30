@@ -35,7 +35,7 @@ jobs:
       - name: Select the newest shared OpenRazer and NVIDIA kernel
         run: bash update-kernel.sh recipes/${{ matrix.recipe }}
       - name: Build Custom Image
-        uses: blue-build/github-action@v1.13
+        uses: blue-build/github-action@v1.15
         with:
           skip_checkout: true
           recipe: ${{ matrix.recipe }}

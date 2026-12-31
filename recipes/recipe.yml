@@ -9,6 +9,18 @@ description: This is my personal OS image.
 base-image: quay.io/fedora-atomic-desktops-preview/base-atomic
 image-version: 44 # can be latest
 
+stages:
+  - name: wayfreeze
+    from: registry.fedoraproject.org/fedora:44
+    modules:
+      - type: containerfile
+        snippets:
+          - RUN dnf5 install -y --setopt=install_weak_deps=False cargo gcc git-core libxkbcommon-devel
+          - >-
+            RUN cargo install --locked --root /tmp/wayfreeze
+            --git https://github.com/Jappie3/wayfreeze.git
+            --rev 59ac913ebb71920992c52dc1002535b733994397
+
 # module configuration, executed in order
 # you can include multiple instances of the same module
 modules:
@@ -54,7 +66,6 @@ modules:
       files:
         - smallstep.repo
         - openrazer-terra.repo
-        - wayfreeze.repo
       copr:
         - ublue-os/packages
         - atim/starship
@@ -149,7 +160,10 @@ modules:
         - https://cdn.insynchq.com/builds/linux/3.9.5.60024/insync-nautilus-3.9.5.60024-1.noarch.rpm
         - openrazer-daemon
         - typst
-        - wayfreeze
+
+  - type: containerfile
+    snippets:
+      - COPY --from=wayfreeze /tmp/wayfreeze/bin/wayfreeze /usr/bin/wayfreeze
 
   - type: default-flatpaks
     configurations:
